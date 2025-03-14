@@ -8,7 +8,7 @@
   •Mantener un ciclo continuo para múltiples cálculos hasta que el usuario decida salir.
   •Se debe tener una opción adicional para finalizar la ejecución ya sea usando una tecla o escribiendo salir.
 Requerimientos No Funcionales:
-  •Rendimiento: La calculadora debe procesar los resultados en menos de 2 segundo para operaciones.
+  > •Rendimiento: La calculadora debe procesar los resultados en menos de 2 segundo para operaciones.                                  
   •Usabilidad: El programa debe ser fácil de usar, con una interfaz sencilla e intuitiva, con instrucciones claras para cualquier usuario.
   •La aplicación debe poder manejar los errores comunes de condiciones, como entradas no numéricas, números no enteros o división por cero, sin colapsar.
   •Escalabilidad: La arquitectura debe ser modular, permitiendo agregar fácilmente nuevas operaciones sin modificar el flujo principal.
