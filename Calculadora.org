@@ -90,11 +90,12 @@ Estructura:
   
 ![Prueba](https://github.com/user-attachments/assets/eef70399-8a6f-4f3a-a324-77b0aa0d5cf1)
 
-** Código Calculadora sin Operadores Aritméticos**
+** Código Calculadora sin Operadores Aritméticos
 
-```python
+```
 # Calculadora con manejo de errores
-
+```
+```
 def obtener_entero_positivo(mensaje):
     while True:
         try:
@@ -106,6 +107,8 @@ def obtener_entero_positivo(mensaje):
         except ValueError:
             print("Dato inválido. Ingrese un número entero positivo.")
 
+```
+```
 # Función de suma
 def sumar(a, b):
     while b > 0:
@@ -137,7 +140,8 @@ def dividir(a, b):
         a = restar(a, b)
         resultado = sumar(resultado, 1)  # Suma 1 al cociente
     return resultado
-
+```
+```
 # Función principal
 def main():
     while True:
@@ -174,3 +178,4 @@ def main():
 if __name__ == "__main__":
     # Ejecuta la función principal si el script se ejecuta directamente
     main()
+```
