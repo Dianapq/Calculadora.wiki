@@ -1,6 +1,6 @@
 * 1.Requerimientos Funcionales:
-  •Realizar operaciones de suma, resta, multiplicación y división sin usar operadores aritméticos (+, -, *, /).
-  •El usuario debe poder seleccionar la opción de la operación a realiza en la vista.
+  ** •Realizar operaciones de suma, resta, multiplicación y división sin usar operadores aritméticos (+, -, *, /).
+  ** •El usuario debe poder seleccionar la opción de la operación a realiza en la vista.
   •El usuario debe poder ingresar dos números como entrada para las operaciones que lo requieran.
   •La calculadora debe procesar las operaciones con los algoritmos implementados y devolver el resultado correcto.
   •Mostrar el resultado de la operación o error en la operación en la salida estándar.
@@ -49,26 +49,26 @@ c.Adición de nueva operación:
   •Respuesta: la nueva operación se agrega correctamente y la calculadora la reconoce en el menú, permite hacer el cálculo y mostrar el resultado.
   •Medida de respuesta: La nueva operación se agrega sin modificar las funciones que ya existen.
   •El resultado de la operación nueva es preciso.
-*5.Justificación de decisiones arquitectónicas. 
+* 5.Justificación de decisiones arquitectónicas. 
   •Estructura modular: se elige esta estructura ya que permite tener una arquitectura que sea escalable.
   •Cumplimiento de restricciones: no usar operadores aritméticos y condicionamiento de ciertas operaciones y resultados numéricos.
   •Gestión de errores: para poder validar las entradas, que estas sean correctas y así prevenir fallos en las operaciones.
-*6.Uso de Github para el versionamiento. 
+* 6.Uso de Github para el versionamiento. 
 GitHub: se usará para gestionar el control del proyecto ya que permite almacena el código fuente y la colaboración del equipo.  Permite tener control de versiones y revertir cambios o implementar mejoras.
 Estructura:
 
-*7.Plan de pruebas unitarias para cada operación. 
+* 7.Plan de pruebas unitarias para cada operación. 
   •Suma: verificación de resultados con números positivos, negativos.
   •Resta: se prueban valores negativos, positivos y valores que sean iguales.
   •Multiplicación: se validan multiplicaciones por cero y números grandes.
   •División: evaluar divisiones que son exactas o no y el manejo de división entre el numero cero.
 
-*8.Pruebas funcionales para asegurar el correcto ingreso y salida de datos. 
+* 8.Pruebas funcionales para asegurar el correcto ingreso y salida de datos. 
   Entrada de números válida: ingreso de números enteros correctos.
   Entradas inválidas: uso de letras, símbolos, espacios vacíos o excepciones dependiendo de la operación, para estos casos debería mostrar un mensaje de error.
   Selección de operación: que solo se acepten opciones válidas según las mostradas en el menú.
 
-*9. Demostración del software en ejecución.
+* 9. Demostración del software en ejecución.
   •Mostrar en consola la selección de operación, ingreso de datos y resultado.
   •Ejecución continua sin reiniciar el programa después de cada cálculo.
   •Finalización del programa cuando el usuario lo indique.
@@ -86,7 +86,7 @@ Estructura:
   
 ![Prueba](https://github.com/user-attachments/assets/eef70399-8a6f-4f3a-a324-77b0aa0d5cf1)
 
-*Código Calculadora sin Operadores Aritméticos
+* Código Calculadora sin Operadores Aritméticos
 
 ## Calculadora con manejo de errores
 def obtener_entero_positivo(mensaje):
