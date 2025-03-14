@@ -94,8 +94,6 @@ Estructura:
 
 ```
 # Calculadora con manejo de errores
-```
-```
 def obtener_entero(mensaje):
     while True:
         try:
