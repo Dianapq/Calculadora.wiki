@@ -1,5 +1,5 @@
 1.Requerimientos Funcionales:
-  •Realizar operaciones de suma, resta, multiplicación y división sin usar operadores aritméticos (+, -, *, /).
+>   •Realizar operaciones de suma, resta, multiplicación y división sin usar operadores aritméticos (+, -, *, /).
   •El usuario debe poder seleccionar la opción de la operación a realiza en la vista.
   •El usuario debe poder ingresar dos números como entrada para las operaciones que lo requieran.
   •La calculadora debe procesar las operaciones con los algoritmos implementados y devolver el resultado correcto.
