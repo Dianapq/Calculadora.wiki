@@ -19,12 +19,12 @@ Baja, media, alta
   •Usabilidad (Media): debe ser fácil de usar por los usuarios.
   •Eficiencia (A): debe generar los cálculos de manera rápida y eficiente.
 
-*3.Definición de ASR’s. 
+* 3.Definición de ASR’s. 
   •Entrada y salida estándar: Comunicación con el usuario mediante la consola
   •Gestión de errores: Validación de entradas y manejo de excepciones.
   •Modularidad: Cada operación implementada en funciones independientes.
 
-*4.Escenarios de calidad. 
+* 4.Escenarios de calidad. 
 
 a.El usuario ingresa números válidos de más de 6 dígitos.
   •Fuente: usuario.
