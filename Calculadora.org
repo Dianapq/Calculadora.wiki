@@ -96,16 +96,13 @@ Estructura:
 # Calculadora con manejo de errores
 ```
 ```
-def obtener_entero_positivo(mensaje):
+def obtener_entero(mensaje):
     while True:
         try:
             numero = int(input(mensaje))
-            if numero > 0:
-                return numero
-            else:
-                print("Dato inválido. Ingrese un número entero positivo.")
+            return numero
         except ValueError:
-            print("Dato inválido. Ingrese un número entero positivo.")
+            print("Dato inválido. Ingrese un número entero válido.")
 
 ```
 ```
