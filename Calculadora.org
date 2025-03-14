@@ -7,24 +7,24 @@
   •Validar que los valores ingresados sean números enteros y manejar las excepciones tales como la división por cero.
   •Mantener un ciclo continuo para múltiples cálculos hasta que el usuario decida salir.
   •Se debe tener una opción adicional para finalizar la ejecución ya sea usando una tecla o escribiendo salir.
-* ** Requerimientos No Funcionales:
+* Requerimientos No Funcionales:
   •Rendimiento: La calculadora debe procesar los resultados en menos de 2 segundo para operaciones.                                  
   •Usabilidad: El programa debe ser fácil de usar, con una interfaz sencilla e intuitiva, con instrucciones claras para cualquier usuario.
   •La aplicación debe poder manejar los errores comunes de condiciones, como entradas no numéricas, números no enteros o división por cero, sin colapsar.
   •Escalabilidad: La arquitectura debe ser modular, permitiendo agregar fácilmente nuevas operaciones sin modificar el flujo principal.
 
-2.Priorización de atributos de calidad.
+* 2.Priorización de atributos de calidad.
 Baja, media, alta
   •Escalabilidad (ALTA): el sistema debe poder agregar nuevas funciones si se requiere, sin que la base se modifique.
   •Usabilidad (Media): debe ser fácil de usar por los usuarios.
   •Eficiencia (A): debe generar los cálculos de manera rápida y eficiente.
 
-3.Definición de ASR’s. 
+*3.Definición de ASR’s. 
   •Entrada y salida estándar: Comunicación con el usuario mediante la consola
   •Gestión de errores: Validación de entradas y manejo de excepciones.
   •Modularidad: Cada operación implementada en funciones independientes.
 
-4.Escenarios de calidad. 
+*4.Escenarios de calidad. 
 
 a.El usuario ingresa números válidos de más de 6 dígitos.
   •Fuente: usuario.
@@ -49,26 +49,26 @@ c.Adición de nueva operación:
   •Respuesta: la nueva operación se agrega correctamente y la calculadora la reconoce en el menú, permite hacer el cálculo y mostrar el resultado.
   •Medida de respuesta: La nueva operación se agrega sin modificar las funciones que ya existen.
   •El resultado de la operación nueva es preciso.
-5.Justificación de decisiones arquitectónicas. 
+*5.Justificación de decisiones arquitectónicas. 
   •Estructura modular: se elige esta estructura ya que permite tener una arquitectura que sea escalable.
   •Cumplimiento de restricciones: no usar operadores aritméticos y condicionamiento de ciertas operaciones y resultados numéricos.
   •Gestión de errores: para poder validar las entradas, que estas sean correctas y así prevenir fallos en las operaciones.
-6.Uso de Github para el versionamiento. 
+*6.Uso de Github para el versionamiento. 
 GitHub: se usará para gestionar el control del proyecto ya que permite almacena el código fuente y la colaboración del equipo.  Permite tener control de versiones y revertir cambios o implementar mejoras.
 Estructura:
 
-7.Plan de pruebas unitarias para cada operación. 
+*7.Plan de pruebas unitarias para cada operación. 
   •Suma: verificación de resultados con números positivos, negativos.
   •Resta: se prueban valores negativos, positivos y valores que sean iguales.
   •Multiplicación: se validan multiplicaciones por cero y números grandes.
   •División: evaluar divisiones que son exactas o no y el manejo de división entre el numero cero.
 
-8.Pruebas funcionales para asegurar el correcto ingreso y salida de datos. 
+*8.Pruebas funcionales para asegurar el correcto ingreso y salida de datos. 
   Entrada de números válida: ingreso de números enteros correctos.
   Entradas inválidas: uso de letras, símbolos, espacios vacíos o excepciones dependiendo de la operación, para estos casos debería mostrar un mensaje de error.
   Selección de operación: que solo se acepten opciones válidas según las mostradas en el menú.
 
-9. Demostración del software en ejecución.
+*9. Demostración del software en ejecución.
   •Mostrar en consola la selección de operación, ingreso de datos y resultado.
   •Ejecución continua sin reiniciar el programa después de cada cálculo.
   •Finalización del programa cuando el usuario lo indique.
@@ -86,10 +86,9 @@ Estructura:
   
 ![Prueba](https://github.com/user-attachments/assets/eef70399-8a6f-4f3a-a324-77b0aa0d5cf1)
 
-Código Calculadora sin Operadores Aritméticos
+*Código Calculadora sin Operadores Aritméticos
 
 ## Calculadora con manejo de errores
-
 def obtener_entero_positivo(mensaje):
     while True:
         try:
