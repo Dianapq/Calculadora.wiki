@@ -93,84 +93,201 @@ Estructura:
 ** Código Calculadora sin Operadores Aritméticos
 
 ```
-# Calculadora con manejo de errores
-def obtener_entero(mensaje):
+#Calculadora.py
+
+import importlib
+
+# Intentar importar módulos dinámicamente y manejar errores si no existen
+def importar_modulo(nombre):
+    try:
+        return importlib.import_module(nombre)
+    except ModuleNotFoundError:
+        print(f"Advertencia: El módulo '{nombre}' no se encontró. La operación no estará disponible.")
+        return None
+
+# Cargar módulos
+modulos = {
+    "sumar": importar_modulo("suma"),
+    "restar": importar_modulo("resta"),
+    "multiplicar": importar_modulo("multiplicacion"),
+    "dividir": importar_modulo("division"),
+}
+
+def mostrar_menu():
+    print("\nOperaciones disponibles:")
+    print("1. Sumar" if modulos["sumar"] else "1. Sumar (No disponible)")
+    print("2. Restar" if modulos["restar"] else "2. Restar (No disponible)")
+    print("3. Multiplicar" if modulos["multiplicar"] else "3. Multiplicar (No disponible)")
+    print("4. Dividir" if modulos["dividir"] else "4. Dividir (No disponible)")
+    print("5. Salir")
+
+def calculadora():
+    operaciones = {
+        "1": modulos["sumar"].sumar if modulos["sumar"] else None,
+        "2": modulos["restar"].restar if modulos["restar"] else None,
+        "3": modulos["multiplicar"].multiplicar if modulos["multiplicar"] else None,
+        "4": modulos["dividir"].dividir if modulos["dividir"] else None,
+    }
+
     while True:
-        try:
-            numero = int(input(mensaje))
-            return numero
-        except ValueError:
-            print("Dato inválido. Ingrese un número entero válido.")
+        mostrar_menu()
+        opcion = input("Selecciona la operación (1-5): ")
+        
+        if opcion == "5":
+            print("Gracias por usar la calculadora. ¡Hasta luego!")
+            break
+        
+        if opcion in operaciones and operaciones[opcion]:
+            try:
+                a = int(input("Ingresa el primer operando: "))
+                b = int(input("Ingresa el segundo operando: "))
+                resultado = operaciones[opcion](a, b)
+                print(f"Resultado: {resultado}")
+            except ValueError as e:
+                print(f"Error: {e}")
+        else:
+            print("Operación no válida o módulo no disponible. Inténtalo de nuevo.")
+
+if __name__ == "__main__":
+    calculadora()
 
 ```
 ```
+# suma.py
 # Función de suma
-def sumar(a, b):
-    while b > 0:
-        a += 1  # Incrementa 'a' directamente
-        b -= 1  # Decrementa 'b' hasta llegar a cero
-    return a
 
+def sumar(a, b):
+    c = b
+    if a > 0:
+        while a > 0:
+            c += 1
+            a -= 1
+    elif a < 0:
+        while a < 0:
+            c -= 1
+            a += 1
+    return c
+
+```
+```
+#resta.py
 # Función de resta
+
+def restar(a, b):
+    c = 0  # 'c' variable de estado que captura el número de pasos
+    if a > b:  # si 'a' es mayor que 'b', restamos hasta que 'a' sea igual a 'b'
+        while a > b:
+            a -= 1
+            c += 1  # contamos los pasos de decremento y los almacenamos en 'c'
+    elif a < b:  # si 'a' es menor que 'b', sumamos hasta que 'a' sea igual a 'b'
+        while a < b:
+            a += 1
+            c -= 1  # contamos los pasos de incremento y los almacenamos en 'c' con signo negativo
+    return c
+
+```
+```
+#multiplicacion.py
+# Función de multiplicación
+
+def sumar(a, b):
+    while a > 0:
+        b += 1
+        a -= 1
+    while a < 0:
+        b -= 1
+        a += 1
+    return b	
+
+def multiplicar(a, b):
+    resultado = 0
+    negativo = (a < 0) ^ (b < 0)  
+    if a < 0:
+        a = sumar(~a, 1)  
+    if b < 0:
+        b = sumar(~b, 1)  
+
+    while b > 0:
+        resultado = sumar(resultado, a)
+        b = sumar(b, -1)
+
+    return sumar(~resultado, 1) if negativo else resultado
+
+```
+```
+#division.py
+# Función de división
+
+def sumar(a, b):
+    while a > 0:
+        b += 1
+        a -= 1
+    return b
+
 def restar(a, b):
     while b > 0:
         a -= 1
         b -= 1
     return a
 
-# Función de multiplicación
-def multiplicar(a, b):
-    resultado = 0
-    for _ in range(b):
-        resultado = sumar(resultado, a)
-    return resultado
-
-# Función de división
 def dividir(a, b):
     if b == 0:
-        print("Error: No se puede dividir por cero.")
-        return None
-    resultado = 0
+        return "Error: División por cero"
+    
+    c = 0
     while a >= b:
         a = restar(a, b)
-        resultado = sumar(resultado, 1)  # Suma 1 al cociente
-    return resultado
+        c = sumar(c, 1)
+    
+    # Calcular la parte decimal con precisión
+    decimal = 0
+    factor = 10
+    while a > 0 and factor > 0:
+        a = sumar(a * 10, 0)
+        temp = 0
+        while a >= b:
+            a = restar(a, b)
+            temp = sumar(temp, 1)
+        decimal = sumar(decimal, temp * (factor // 10))
+        factor //= 10
+    
+    return f"{c}.{decimal}"
+
 ```
 ```
-# Función principal
-def main():
-    while True:
-        print("\nCalculadora")
-        print("1. Suma")
-        print("2. Resta")
-        print("3. Multiplicación")
-        print("4. División")
-        print("5. Salir")
-        
-        # Solicita al usuario seleccionar una operación
-        opcion = input("Seleccione la operación que desee realizar (1-5): ")
-        
-        if opcion == '5':
-            print("¡Vuelve pronto!")
-            break
-        elif opcion in ['1', '2', '3', '4']:
-            num1 = obtener_entero_positivo("Ingrese el primer número: ")
-            num2 = obtener_entero_positivo("Ingrese el segundo número: ")
-            
-            if opcion == '1':
-                print(f"Resultado: {sumar(num1, num2)}")
-            elif opcion == '2':
-                print(f"Resultado: {restar(num1, num2)}")
-            elif opcion == '3':
-                print(f"Resultado: {multiplicar(num1, num2)}")
-            elif opcion == '4':
-                resultado = dividir(num1, num2)
-                if resultado is not None:
-                    print(f"Resultado: {resultado}")
-        else:
-            print("Opción no válida. Intente nuevamente.")
+#test_calculadora.py
+#test con aserts
+
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+def test_sumar():
+    assert sumar(2, 3) == 5
+    assert sumar(0, 0) == 0
+    assert sumar(-2, 3) == 1
+
+def test_restar():
+    assert restar(5, 3) == 2
+    assert restar(3, 5) == -2
+    assert restar(0, 0) == 0
+
+def test_multiplicar():
+    assert multiplicar(2, 3) == 6
+    assert multiplicar(0, 5) == 0
+    assert multiplicar(-2, 3) == -6
+
+def test_dividir():
+    assert dividir(6, 3) == "2.0"  
+    assert dividir(7, 2) == "3.5"
+    assert dividir(5, 0) == "Error: División por cero"
+
 
 if __name__ == "__main__":
-    # Ejecuta la función principal si el script se ejecuta directamente
-    main()
+    test_sumar()
+    test_restar()
+    test_multiplicar()
+    test_dividir()
+    print("Todas las pruebas pasaron correctamente.")
 ```
