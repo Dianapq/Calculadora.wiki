@@ -174,15 +174,15 @@ def sumar(a, b):
 # Función de resta
 
 def restar(a, b):
-    c = 0  # 'c' variable de estado que captura el número de pasos
-    if a > b:  # si 'a' es mayor que 'b', restamos hasta que 'a' sea igual a 'b'
+    c = 0  #variable de estado, captura el número de pasos
+    if a > b:  #si 'a' es mayor que 'b', restamos hasta que 'a' sea igual a 'b'
         while a > b:
             a -= 1
-            c += 1  # contamos los pasos de decremento y los almacenamos en 'c'
-    elif a < b:  # si 'a' es menor que 'b', sumamos hasta que 'a' sea igual a 'b'
+            c += 1  #contamos los pasos de decremento y los almacenamos en 'c'
+    elif a < b:  #si 'a' es menor que 'b', sumamos hasta que 'a' sea igual a 'b'
         while a < b:
             a += 1
-            c -= 1  # contamos los pasos de incremento y los almacenamos en 'c' con signo negativo
+            c -= 1  
     return c
 
 ```
@@ -222,6 +222,9 @@ def sumar(a, b):
     while a > 0:
         b += 1
         a -= 1
+    while a < 0:
+        b -= 1
+        a += 1
     return b
 
 def restar(a, b):
@@ -234,28 +237,20 @@ def dividir(a, b):
     if b == 0:
         return "Error: División por cero"
     
+    negativo = (a < 0) ^ (b < 0)  #determina si el resultado debe ser negativo
+    a, b = abs(a), abs(b)  #convierte ambos números a positivos
+
     c = 0
     while a >= b:
         a = restar(a, b)
         c = sumar(c, 1)
-    
-    # Calcular la parte decimal con precisión
-    decimal = 0
-    factor = 10
-    while a > 0 and factor > 0:
-        a = sumar(a * 10, 0)
-        temp = 0
-        while a >= b:
-            a = restar(a, b)
-            temp = sumar(temp, 1)
-        decimal = sumar(decimal, temp * (factor // 10))
-        factor //= 10
-    
-    return f"{c}.{decimal}"
+
+    resultado = str(c)  #devuelve el resultado entero 
+    return f"-{resultado}" if negativo else resultado
 
 ```
 ```
-#test_calculadora.py
+#test calculadora
 #test con aserts
 
 import pytest
@@ -263,6 +258,7 @@ from suma import sumar
 from resta import restar
 from multiplicacion import multiplicar
 from division import dividir
+
 
 def test_sumar():
     assert sumar(2, 3) == 5
@@ -294,4 +290,98 @@ def test_dividir():
 
 if __name__ == "__main__":
     pytest.main()
+```
+```
+#test calculadora
+#test con before
+
+import unittest
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+class TestCalculadora(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        """Se ejecuta una sola vez antes de todas las pruebas"""
+        print("\nIniciando pruebas de la Calculadora")
+
+    def setUp(self):
+        """Se ejecuta antes de cada prueba"""
+        self.a = 10
+        self.b = 5
+
+    def tearDown(self):
+        """Se ejecuta después de cada prueba"""
+        self.a = None
+        self.b = None
+
+    @classmethod
+    def tearDownClass(cls):
+        """Se ejecuta una sola vez después de todas las pruebas"""
+        print("\nTodas las pruebas han finalizado")
+
+    def test_suma(self):
+        self.assertEqual(sumar(self.a, self.b), 15)
+
+    def test_resta(self):
+        self.assertEqual(restar(self.a, self.b), 5)
+
+    def test_multiplicacion(self):
+        self.assertEqual(multiplicar(self.a, self.b), 50)
+
+    def test_division(self):
+        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: 2.0
+
+if __name__ == "__main__":
+    unittest.main()
+
+```
+## test usando after
+```
+#after.py
+
+import unittest
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+class TestCalculadora(unittest.TestCase):
+
+    def setUp(self):
+        """Se ejecuta antes de cada prueba"""
+        self.a = 10
+        self.b = 5
+
+    def tearDown(self):
+        """Se ejecuta después de cada prueba"""
+        self.a = None
+        self.b = None
+
+    def test_suma(self):
+        self.assertEqual(sumar(self.a, self.b), 15)
+        self.assertEqual(sumar(0, 0), 0)
+        self.assertEqual(sumar(-2, 2), 0)
+
+    def test_resta(self):
+        self.assertEqual(restar(self.a, self.b), 5)
+        self.assertEqual(restar(self.b, self.a), -5)
+        self.assertEqual(restar(0, 0), 0)
+
+    def test_multiplicacion(self):
+        self.assertEqual(multiplicar(self.a, self.b), 50)
+        self.assertEqual(multiplicar(0, self.b), 0)
+        self.assertEqual(multiplicar(-3, 3), -9)
+
+    def test_division(self):
+        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: "2.0"
+        self.assertEqual(dividir(9, 3), "3")  # Antes: "3.0"
+        self.assertEqual(dividir(5, 0), "Error: División por cero")
+
+if __name__ == "__main__":
+    unittest.main()
+
 ```
