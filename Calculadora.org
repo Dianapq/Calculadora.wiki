@@ -57,7 +57,7 @@ Baja, media, alta
 * 6.Uso de Github para el versionamiento. 
 GitHub: se usará para gestionar el control del proyecto ya que permite almacena el código fuente y la colaboración del equipo.  Permite tener control de versiones y revertir cambios o implementar mejoras.
 Estructura:
-
+```
 calculadora/
 ├── src/                   # Código fuente principal
 │   ├── operaciones/       # Módulos de operaciones
@@ -83,7 +83,7 @@ calculadora/
 ├── README.md              # Descripción del proyecto
 ├── LICENSE                # Licencia (ej: MIT)
 └── requirements.txt       # Dependencias (si usas Python)
-
+```
 * 7.Plan de pruebas unitarias para cada operación. 
 1. Suma: verificación de resultados con números positivos, negativos.
 1. Resta: se prueban valores negativos, positivos y valores que sean iguales.
@@ -238,7 +238,7 @@ if __name__ == "__main__":
 - Finalización del programa cuando el usuario lo indique.
   
 ![Prueba](https://github.com/user-attachments/assets/eef70399-8a6f-4f3a-a324-77b0aa0d5cf1)
-https://www.youtube.com/watch?v=YAnKqEjfeO8
+[[https://www.youtube.com/watch?v=YAnKqEjfeO8]]
 
 ** Código Calculadora sin Operadores Aritméticos
 
