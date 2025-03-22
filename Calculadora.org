@@ -58,11 +58,174 @@ Baja, media, alta
 GitHub: se usará para gestionar el control del proyecto ya que permite almacena el código fuente y la colaboración del equipo.  Permite tener control de versiones y revertir cambios o implementar mejoras.
 Estructura:
 
+calculadora/
+├── src/                   # Código fuente principal
+│   ├── operaciones/       # Módulos de operaciones
+│   │   ├── suma.py        # (ej: Python) Lógica de suma
+│   │   ├── resta.py       # Lógica de resta
+│   │   ├── multiplicacion.py
+│   │   └── division.py
+│   └── calculadora.py     # Clase principal que integra los módulos
+├── tests/                 # Pruebas unitarias
+│   ├── test_suma.py
+│   ├── test_resta.py
+│   ├── test_multiplicacion.py
+│   └── test_division.py
+├── docs/                  # Documentación
+│   ├── manual.md          # Instrucciones de uso
+│   └── diagramas/         # Diagramas UML o de flujo
+├── scripts/               # Scripts auxiliares
+│   └── instalacion.sh     # Script para configurar el entorno
+├── .github/               # Configuración de GitHub
+│   └── workflows/
+│       └── tests.yml      # GitHub Actions para ejecutar pruebas
+├── .gitignore             # Archivos excluidos (venv/, logs, etc.)
+├── README.md              # Descripción del proyecto
+├── LICENSE                # Licencia (ej: MIT)
+└── requirements.txt       # Dependencias (si usas Python)
+
 * 7.Plan de pruebas unitarias para cada operación. 
 1. Suma: verificación de resultados con números positivos, negativos.
 1. Resta: se prueban valores negativos, positivos y valores que sean iguales.
 1. Multiplicación: se validan multiplicaciones por cero y números grandes.
 1. División: evaluar divisiones que son exactas o no y el manejo de división entre el numero cero.
+
+```
+#test calculadora
+#test con aserts
+
+import pytest
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+
+def test_sumar():
+    assert sumar(2, 3) == 5
+    assert sumar(-2, 3) == 1
+    assert sumar(0, 5) == 5
+    assert sumar(-3, -2) == -5
+
+def test_restar():
+    assert restar(5, 3) == 2
+    assert restar(3, 5) == -2
+    assert restar(0, 0) == 0
+    assert restar(-2, -5) == 3
+
+def test_multiplicar():
+    assert multiplicar(3, 4) == 12
+    assert multiplicar(-3, 4) == -12
+    assert multiplicar(0, 5) == 0
+    assert multiplicar(3, -4) == -12
+    assert multiplicar(-3, -4) == 12
+
+def test_dividir():
+    assert dividir(10, 2) == "5"
+    assert dividir(9, 3) == "3"
+    assert dividir(7, 2) == "3"
+    assert dividir(5, 0) == "Error: División por cero"
+    assert dividir(-8, 2) == "-4"
+    assert dividir(-9, -3) == "3"
+    assert dividir(0, 5) == "0"
+
+if __name__ == "__main__":
+    pytest.main()
+```
+```
+#test calculadora
+#test con before
+
+import unittest
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+class TestCalculadora(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        """Se ejecuta una sola vez antes de todas las pruebas"""
+        print("\nIniciando pruebas de la Calculadora")
+
+    def setUp(self):
+        """Se ejecuta antes de cada prueba"""
+        self.a = 10
+        self.b = 5
+
+    def tearDown(self):
+        """Se ejecuta después de cada prueba"""
+        self.a = None
+        self.b = None
+
+    @classmethod
+    def tearDownClass(cls):
+        """Se ejecuta una sola vez después de todas las pruebas"""
+        print("\nTodas las pruebas han finalizado")
+
+    def test_suma(self):
+        self.assertEqual(sumar(self.a, self.b), 15)
+
+    def test_resta(self):
+        self.assertEqual(restar(self.a, self.b), 5)
+
+    def test_multiplicacion(self):
+        self.assertEqual(multiplicar(self.a, self.b), 50)
+
+    def test_division(self):
+        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: 2.0
+
+if __name__ == "__main__":
+    unittest.main()
+
+```
+## test usando after
+```
+#after.py
+
+import unittest
+from suma import sumar
+from resta import restar
+from multiplicacion import multiplicar
+from division import dividir
+
+class TestCalculadora(unittest.TestCase):
+
+    def setUp(self):
+        """Se ejecuta antes de cada prueba"""
+        self.a = 10
+        self.b = 5
+
+    def tearDown(self):
+        """Se ejecuta después de cada prueba"""
+        self.a = None
+        self.b = None
+
+    def test_suma(self):
+        self.assertEqual(sumar(self.a, self.b), 15)
+        self.assertEqual(sumar(0, 0), 0)
+        self.assertEqual(sumar(-2, 2), 0)
+
+    def test_resta(self):
+        self.assertEqual(restar(self.a, self.b), 5)
+        self.assertEqual(restar(self.b, self.a), -5)
+        self.assertEqual(restar(0, 0), 0)
+
+    def test_multiplicacion(self):
+        self.assertEqual(multiplicar(self.a, self.b), 50)
+        self.assertEqual(multiplicar(0, self.b), 0)
+        self.assertEqual(multiplicar(-3, 3), -9)
+
+    def test_division(self):
+        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: "2.0"
+        self.assertEqual(dividir(9, 3), "3")  # Antes: "3.0"
+        self.assertEqual(dividir(5, 0), "Error: División por cero")
+
+if __name__ == "__main__":
+    unittest.main()
+
+```
 
 * 8.Pruebas funcionales para asegurar el correcto ingreso y salida de datos. 
 - Entrada de números válida: ingreso de números enteros correctos.
@@ -247,141 +410,5 @@ def dividir(a, b):
 
     resultado = str(c)  #devuelve el resultado entero 
     return f"-{resultado}" if negativo else resultado
-
-```
-```
-#test calculadora
-#test con aserts
-
-import pytest
-from suma import sumar
-from resta import restar
-from multiplicacion import multiplicar
-from division import dividir
-
-
-def test_sumar():
-    assert sumar(2, 3) == 5
-    assert sumar(-2, 3) == 1
-    assert sumar(0, 5) == 5
-    assert sumar(-3, -2) == -5
-
-def test_restar():
-    assert restar(5, 3) == 2
-    assert restar(3, 5) == -2
-    assert restar(0, 0) == 0
-    assert restar(-2, -5) == 3
-
-def test_multiplicar():
-    assert multiplicar(3, 4) == 12
-    assert multiplicar(-3, 4) == -12
-    assert multiplicar(0, 5) == 0
-    assert multiplicar(3, -4) == -12
-    assert multiplicar(-3, -4) == 12
-
-def test_dividir():
-    assert dividir(10, 2) == "5"
-    assert dividir(9, 3) == "3"
-    assert dividir(7, 2) == "3"
-    assert dividir(5, 0) == "Error: División por cero"
-    assert dividir(-8, 2) == "-4"
-    assert dividir(-9, -3) == "3"
-    assert dividir(0, 5) == "0"
-
-if __name__ == "__main__":
-    pytest.main()
-```
-```
-#test calculadora
-#test con before
-
-import unittest
-from suma import sumar
-from resta import restar
-from multiplicacion import multiplicar
-from division import dividir
-
-class TestCalculadora(unittest.TestCase):
-
-    @classmethod
-    def setUpClass(cls):
-        """Se ejecuta una sola vez antes de todas las pruebas"""
-        print("\nIniciando pruebas de la Calculadora")
-
-    def setUp(self):
-        """Se ejecuta antes de cada prueba"""
-        self.a = 10
-        self.b = 5
-
-    def tearDown(self):
-        """Se ejecuta después de cada prueba"""
-        self.a = None
-        self.b = None
-
-    @classmethod
-    def tearDownClass(cls):
-        """Se ejecuta una sola vez después de todas las pruebas"""
-        print("\nTodas las pruebas han finalizado")
-
-    def test_suma(self):
-        self.assertEqual(sumar(self.a, self.b), 15)
-
-    def test_resta(self):
-        self.assertEqual(restar(self.a, self.b), 5)
-
-    def test_multiplicacion(self):
-        self.assertEqual(multiplicar(self.a, self.b), 50)
-
-    def test_division(self):
-        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: 2.0
-
-if __name__ == "__main__":
-    unittest.main()
-
-```
-## test usando after
-```
-#after.py
-
-import unittest
-from suma import sumar
-from resta import restar
-from multiplicacion import multiplicar
-from division import dividir
-
-class TestCalculadora(unittest.TestCase):
-
-    def setUp(self):
-        """Se ejecuta antes de cada prueba"""
-        self.a = 10
-        self.b = 5
-
-    def tearDown(self):
-        """Se ejecuta después de cada prueba"""
-        self.a = None
-        self.b = None
-
-    def test_suma(self):
-        self.assertEqual(sumar(self.a, self.b), 15)
-        self.assertEqual(sumar(0, 0), 0)
-        self.assertEqual(sumar(-2, 2), 0)
-
-    def test_resta(self):
-        self.assertEqual(restar(self.a, self.b), 5)
-        self.assertEqual(restar(self.b, self.a), -5)
-        self.assertEqual(restar(0, 0), 0)
-
-    def test_multiplicacion(self):
-        self.assertEqual(multiplicar(self.a, self.b), 50)
-        self.assertEqual(multiplicar(0, self.b), 0)
-        self.assertEqual(multiplicar(-3, 3), -9)
-
-    def test_division(self):
-        self.assertEqual(dividir(self.a, self.b), "2")  # Antes: "2.0"
-        self.assertEqual(dividir(9, 3), "3")  # Antes: "3.0"
-        self.assertEqual(dividir(5, 0), "Error: División por cero")
-
-if __name__ == "__main__":
-    unittest.main()
 
 ```
