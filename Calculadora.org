@@ -180,8 +180,8 @@ if __name__ == "__main__":
     unittest.main()
 
 ```
-## test usando after
 ```
+## test usando after
 #after.py
 
 import unittest
@@ -236,22 +236,9 @@ if __name__ == "__main__":
 - Mostrar en consola la selección de operación, ingreso de datos y resultado.
 - Ejecución continua sin reiniciar el programa después de cada cálculo.
 - Finalización del programa cuando el usuario lo indique.
-
-     Calculadora
-        1. Suma
-        2. Resta
-        3. Multiplicación
-        4. División
-        5. Salir
-        Seleccione la operacion que desees realizar elige una opcion entre (1-5): 3
-
-         Ingrese el primer numero: 5
-
-         Ingrese el segundo numero: 0
-
-          Resultado: 0
   
 ![Prueba](https://github.com/user-attachments/assets/eef70399-8a6f-4f3a-a324-77b0aa0d5cf1)
+https://www.youtube.com/watch?v=YAnKqEjfeO8
 
 ** Código Calculadora sin Operadores Aritméticos
 
